@@ -1,0 +1,6 @@
+@echo off
+chcp 65001 >nul
+title KAFLX MOSH - uninstall
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0installer\uninstall.ps1"
+echo.
+pause
