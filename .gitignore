@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+app/python/
+app/settings.json
+app/status.json
+app/*.log
+app/kaflx_mosh_log.txt*
+app/crash_muted.json
