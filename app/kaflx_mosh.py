@@ -90,6 +90,13 @@ PORTLAR = [4455, 4444]
 def obs_ws_ayar():
     """Port and password of OBS's WebSocket server, read from OBS's own config (OBS 31+: user.ini, older: global.ini)."""
     kok = os.path.join(os.environ.get("APPDATA", ""), "obs-studio")
+    try:  # newer obs-websocket keeps its settings in this JSON file
+        with open(os.path.join(kok, "plugin_config", "obs-websocket", "config.json"), encoding="utf-8-sig") as f:
+            j = json.load(f)
+        return {"enabled": j.get("server_enabled", True), "port": int(j.get("server_port", 4455)),
+                "auth": j.get("auth_required", False), "password": j.get("server_password", "")}
+    except Exception:
+        pass
     for ad in ("user.ini", "global.ini"):
         c = configparser.ConfigParser(strict=False, interpolation=None)
         c.optionxform = str
